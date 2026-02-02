@@ -1,4 +1,9 @@
-CREATE TABLE raw_accounts (
+-- =========================================
+-- RAW LAYER TABLES
+-- Data as ingested
+-- =========================================
+
+CREATE TABLE IF NOT EXISTS raw.accounts (
     account_id TEXT,
     account_name TEXT,
     created_at TEXT,
@@ -9,7 +14,8 @@ CREATE TABLE raw_accounts (
     latest_period_start TEXT,
     latest_period_end TEXT
 );
-CREATE TABLE raw_users (
+
+CREATE TABLE IF NOT EXISTS raw.users (
     user_id TEXT,
     account_id TEXT,
     full_name TEXT,
@@ -19,7 +25,8 @@ CREATE TABLE raw_users (
     user_status TEXT,
     created_at TEXT
 );
-CREATE TABLE raw_sessions (
+
+CREATE TABLE IF NOT EXISTS raw.sessions (
     session_id TEXT,
     user_id TEXT,
     account_id TEXT,
@@ -27,7 +34,8 @@ CREATE TABLE raw_sessions (
     session_end_at TEXT,
     platform TEXT
 );
-CREATE TABLE raw_events (
+
+CREATE TABLE IF NOT EXISTS raw.events (
     event_id TEXT,
     user_id TEXT,
     account_id TEXT,
